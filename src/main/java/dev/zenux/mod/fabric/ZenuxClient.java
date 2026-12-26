@@ -39,9 +39,9 @@ public class ZenuxClient implements ClientModInitializer {
       dev.zenux.mod.Zenux.init(new McPlatform());
       Category cat = Category.register(Identifier.fromNamespaceAndPath("zenuxmod", "main"));
       openMenu = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.zenuxmod.menu", com.mojang.blaze3d.platform.InputConstants.KEY_K, cat));
-      giveawaysKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.zenuxmod.giveaways", -1, cat));
-      winKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.zenuxmod.win", -1, cat));
-      loseKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.zenuxmod.lose", -1, cat));
+      giveawaysKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.zenuxmod.giveaways", com.mojang.blaze3d.platform.InputConstants.UNKNOWN.getValue(), cat));
+      winKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.zenuxmod.win", com.mojang.blaze3d.platform.InputConstants.UNKNOWN.getValue(), cat));
+      loseKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.zenuxmod.lose", com.mojang.blaze3d.platform.InputConstants.UNKNOWN.getValue(), cat));
       ClientTickEvents.END_CLIENT_TICK.register(mc -> {
          dev.zenux.mod.Zenux z = dev.zenux.mod.Zenux.get();
 
