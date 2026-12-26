@@ -10,5 +10,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.6.0' }
       - run: gradle build
+        working-directory: zenux-26.3
       - uses: actions/upload-artifact@v4
-        with: { name: mod-jar, path: build/libs/*.jar }
+        with: { name: mod-jar, path: zenux-26.3/build/libs/*.jar }
