@@ -1,6 +1,7 @@
 package dev.zenux.mod.fabric;
 
 import dev.zenux.mod.api.UiScreen;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -40,16 +41,44 @@ public class ScreenWrapper extends Screen {
       this.ui.tick();
    }
 
+   // the mod's own screens expect the old key and mouse numbers, so translate them
+   private static int key(int k) {
+      if (k == InputConstants.KEY_ESCAPE) return 256;
+      if (k == InputConstants.KEY_RETURN) return 257;
+      if (k == InputConstants.KEY_TAB) return 258;
+      if (k == InputConstants.KEY_BACKSPACE) return 259;
+      if (k == InputConstants.KEY_DELETE) return 261;
+      if (k == InputConstants.KEY_RIGHT) return 262;
+      if (k == InputConstants.KEY_LEFT) return 263;
+      if (k == InputConstants.KEY_DOWN) return 264;
+      if (k == InputConstants.KEY_UP) return 265;
+      if (k == InputConstants.KEY_HOME) return 268;
+      if (k == InputConstants.KEY_END) return 269;
+      if (k == InputConstants.KEY_NUMPADENTER) return 335;
+      if (k == InputConstants.KEY_A) return 65;
+      if (k == InputConstants.KEY_C) return 67;
+      if (k == InputConstants.KEY_V) return 86;
+      if (k == InputConstants.KEY_X) return 88;
+      return -1;
+   }
+
+   private static int button(int b) {
+      if (b == InputConstants.MOUSE_BUTTON_LEFT) return 0;
+      if (b == InputConstants.MOUSE_BUTTON_RIGHT) return 1;
+      if (b == InputConstants.MOUSE_BUTTON_MIDDLE) return 2;
+      return b;
+   }
+
    public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
-      return this.ui.isClosing() ? true : this.ui.mouseClicked(e.x(), e.y(), e.button());
+      return this.ui.isClosing() ? true : this.ui.mouseClicked(e.x(), e.y(), button(e.button()));
    }
 
    public boolean mouseReleased(MouseButtonEvent e) {
-      return this.ui.isClosing() ? true : this.ui.mouseReleased(e.x(), e.y(), e.button());
+      return this.ui.isClosing() ? true : this.ui.mouseReleased(e.x(), e.y(), button(e.button()));
    }
 
    public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) {
-      return this.ui.isClosing() ? true : this.ui.mouseDragged(e.x(), e.y(), e.button(), dx, dy);
+      return this.ui.isClosing() ? true : this.ui.mouseDragged(e.x(), e.y(), button(e.button()), dx, dy);
    }
 
    public boolean mouseScrolled(double x, double y, double h, double v) {
@@ -59,9 +88,9 @@ public class ScreenWrapper extends Screen {
    public boolean keyPressed(KeyEvent e) {
       if (this.ui.isClosing()) {
          return true;
-      } else if (this.ui.keyPressed(e.key(), e.modifiers())) {
+      } else if (this.ui.keyPressed(key(e.key()), (e.hasShiftDown() ? 1 : 0) | (e.hasControlDown() ? 2 : 0))) {
          return true;
-      } else if (e.key() == 256 && this.ui.closeOnEscape()) {
+      } else if (e.key() == InputConstants.KEY_ESCAPE && this.ui.closeOnEscape()) {
          this.onClose();
          return true;
       } else {

@@ -166,7 +166,7 @@ public class McPlatform implements Platform {
 
    @Override
    public boolean shiftDown() {
-      return InputConstants.isKeyDown(this.mc.getWindow(), 340) || InputConstants.isKeyDown(this.mc.getWindow(), 344);
+      return InputConstants.isKeyDown(InputConstants.KEY_LSHIFT) || InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
    }
 
    @Override
